@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watering Event</title>
+    <link rel="stylesheet" href="eventspagestyle.css" type="text/css">
+</head>
+
+<body>
+<header class="header">
+    <h1 class="header-title">Campus Cleanup Day</h1>
+    <h2 class="header-subtitle">Make PSUT Greener</h2>
+    <nav class="menu">
+        <a class="nav1" href="homepagenew.html">Home</a>
+        <a class="nav1" href="aboutus.html">About us</a>
+        <a class="nav1" href="eventspage.html">Events</a>
+        <a class="nav1" href="register.html">Register</a>
+    </nav>
+</header>
+
+<main class="main-container">
+
+  <section class="content-card">
+    <img class="event-image2" src="watering.avif" alt="Watering Event">
+
+    <p>Together we grow a greener future!</p>
+
+    <ul class="details-list">
+      <li class="details-item"><strong>Date:</strong> 31/1/2026</li>
+      <li class="details-item"><strong>Time:</strong> 10:00am - 1:00pm</li>
+      <li class="details-item"><strong>Location:</strong> PSUT</li>
+      <li class="details-item">
+        <strong>Description:</strong> Our Watering & Volunteer Event is a meaningful initiative that brings people together to care for plants, green spaces, and the environment.</li>
+      <li class="details-item">
+        <strong>Organizer:</strong> Mohammad Rashid <br>
+        <strong>Email:</strong>
+        <a class="link" href="mailto:moh23@gmail.com">moh23@gmail.com</a>
+      </li>
+    </ul>
+    <button id="registerBtn">Register</button>
+  </section>
+</main>
+
+
+
+<script>
+        document.getElementById('registerBtn').addEventListener('click', function() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+            
+            if (!currentUser) {
+                alert("It looks like you don't have an account :( \nplease register");
+                window.location.href = 'register.html';
+            } else {
+                const registrations = JSON.parse(localStorage.getItem('registrations') || '[]');
+                const alreadyRegistered = registrations.find(r => 
+                    r.userId === currentUser.stuid && r.eventId === 1000
+                );
+                
+                if (alreadyRegistered) {
+                    alert('You are already registered for this event.');
+                } else {
+                    registrations.push({
+                        userId: currentUser.stuid,
+                        userName: currentUser.fname,
+                        eventId: 1000,
+                        eventName: 'Watering Event'
+                    });
+                    localStorage.setItem('registrations', JSON.stringify(registrations));
+                    alert('Registered successfully!');
+                }
+            }
+        });
+    </script>
+
+
+</body>
+
+</html>
